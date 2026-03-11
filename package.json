@@ -1,0 +1,30 @@
+{
+  "name": "secure-terminal-agent-llm2router",
+  "version": "0.1.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "bun run src/cli.ts",
+    "predev": "bun run postinstall",
+    "build": "bunx tsc --noEmit",
+    "start": "bun run src/cli.ts",
+    "prestart": "bun run postinstall",
+    "test": "bun test ./test/tdd ./test/bdd",
+    "test:tdd": "bun test ./test/tdd",
+    "test:bdd": "bun test ./test/bdd",
+    "lint": "bunx tsc --noEmit",
+    "check": "bun run lint && bun run test",
+    "postinstall": "bun run --cwd packages/llm2router build"
+  },
+  "dependencies": {
+    "zod": "^3.23.8",
+    "@purecore/one-llm-4-all": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "typescript": "^5.6.3"
+  },
+  "workspaces": [
+    "packages/llm2router"
+  ]
+}
