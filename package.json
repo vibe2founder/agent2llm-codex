@@ -1,0 +1,25 @@
+{
+  "name": "secure-terminal-agent-llm2router",
+  "version": "0.1.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "bun run src/cli.ts",
+    "build": "bunx tsc --noEmit",
+    "start": "bun run src/cli.ts",
+    "test": "bun test",
+    "test:tdd": "bun test test/tdd",
+    "test:bdd": "bun test test/bdd",
+    "lint": "bunx tsc --noEmit",
+    "check": "bun run lint && bun run test",
+    "postinstall": "if [ -d node_modules/@purecore/one-llm-4-all ]; then cd node_modules/@purecore/one-llm-4-all && bun run build; fi"
+  },
+  "dependencies": {
+    "zod": "^3.23.8",
+    "@purecore/one-llm-4-all": "github:vibe2founder/llm2router"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "typescript": "^5.6.3"
+  }
+}
