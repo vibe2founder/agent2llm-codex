@@ -1,4 +1,4 @@
-import { sendPrompt } from "@purecore/one-llm-4-all/dist/src/index.js";
+import { sendPrompt } from "@purecore/one-llm-4-all";
 import { commandSchema } from "./security";
 import type { ParsedCommand } from "./types";
 
@@ -20,7 +20,7 @@ export class CommandRouter {
     const parsePromise = sendPrompt(
       [
         "Você converte comandos de terminal em JSON estrito.",
-        "Campos permitidos: action (open|list|search|save), path, query, content.",
+        "Campos permitidos: action (open|list|search|save|mcp_list|mcp_read|a2a_send|ap2_pay), path, query, content, uri, server, targetAgent, amount, currency, recipient.",
         "Retorne apenas JSON válido, sem markdown.",
         `Comando: ${input}`,
       ].join("\n"),
@@ -29,7 +29,7 @@ export class CommandRouter {
         provider: this.config.provider,
         apiKey: this.config.apiKey,
         temperature: 0,
-        response_format: { type: "json_object" },
+        response_format: "json_object",
       },
     ).getJSONResponse();
 
