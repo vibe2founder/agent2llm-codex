@@ -67,7 +67,14 @@ Cannot find module '@purecore/one-llm-4-all/dist/src/index.js'
 
 normalmente é ambiente antigo (dependência via GitHub + cache de `node_modules`) ou pacote local não compilado ainda.
 
-Execute na raiz:
+Execute na raiz (atalho recomendado):
+
+```bash
+bun run reset
+bun run dev
+```
+
+Ou manualmente:
 
 ```bash
 rm -rf node_modules bun.lock
@@ -77,3 +84,5 @@ bun run dev
 ```
 
 > Neste repositório o correto é usar **workspace local** (`packages/llm2router`) e **não** `github:vibe2founder/llm2router` em `dependencies`.
+
+Dica: rode `bun run doctor` para validar se o workspace local compilou corretamente antes de executar a CLI.

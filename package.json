@@ -14,7 +14,9 @@
     "test:bdd": "bun test ./test/bdd",
     "lint": "bunx tsc --noEmit",
     "check": "bun run lint && bun run test",
-    "postinstall": "bun run --cwd packages/llm2router build"
+    "postinstall": "bun run --cwd packages/llm2router build",
+    "doctor": "bun install && bun run postinstall && bun run lint",
+    "reset": "rm -rf node_modules bun.lock && bun install && bun run doctor"
   },
   "dependencies": {
     "zod": "^3.23.8",
