@@ -15,6 +15,23 @@ Este projeto implementa um agente de terminal em **TypeScript + Bun** e baixa o 
 - **list**: listar arquivos/pastas.
 - **search**: buscar texto dentro de arquivo.
 - **save**: salvar arquivo.
+- **mcp_list / mcp_read**: listar/ler recursos MCP (Model Context Protocol).
+- **a2a_send**: comunicação Agent2Agent com outro agente.
+- **ap2_pay**: criação de pagamento AP2 (Agent Payments).
+
+
+## MCP, Agent2Agent e AP2
+
+Integrações adicionadas com foco em segurança:
+- **Allowlist de hosts** para chamadas de rede de integrações (`AGENT_ALLOWED_HOSTS`).
+- Bloqueio de protocolo fora de `http/https`.
+- Timeout por requisição e uso de idempotency key no AP2 payments.
+
+Ações suportadas no parser:
+- `mcp_list` (opcional `server`)
+- `mcp_read` (`uri`, opcional `server`)
+- `a2a_send` (`targetAgent`, `content`)
+- `ap2_pay` (`amount`, `currency`, `recipient`)
 
 ## Segurança aplicada
 
@@ -43,6 +60,10 @@ bun run dev
 - `AGENT_MODEL` (padrão: `llama-3.1-8b-instant`)
 - `AGENT_API_KEY` (quando necessário)
 - `AGENT_ROOT_DIR` (padrão: `./workspace`)
+- `AGENT_ALLOWED_HOSTS` (padrão: `127.0.0.1,localhost`)
+- `MCP_SERVER_URL` (padrão: `http://127.0.0.1:3001/mcp`)
+- `AGENT2AGENT_URL` e `AGENT2AGENT_TOKEN`
+- `AP2_PAYMENTS_URL` e `AP2_PAYMENTS_TOKEN`
 
 ## Testes
 

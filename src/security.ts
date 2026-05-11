@@ -12,10 +12,16 @@ const BLOCKED_SEGMENTS = new Set([
 ]);
 
 export const commandSchema = z.object({
-  action: z.enum(["open", "list", "search", "save"]),
+  action: z.enum(["open", "list", "search", "save", "mcp_list", "mcp_read", "a2a_send", "ap2_pay"]),
   path: z.string().max(300).optional(),
   query: z.string().max(500).optional(),
   content: z.string().max(50_000).optional(),
+  uri: z.string().max(500).optional(),
+  server: z.string().max(200).optional(),
+  targetAgent: z.string().max(200).optional(),
+  amount: z.number().positive().optional(),
+  currency: z.string().length(3).optional(),
+  recipient: z.string().max(200).optional(),
 });
 
 export function resolveSafePath(rootDir: string, inputPath = "."): string {
@@ -38,4 +44,9 @@ export function enforceFileSizeLimit(size: number, max: number): void {
   if (size > max) {
     throw new Error(`Arquivo excede o limite permitido (${max} bytes).`);
   }
+}
+
+export function parseAllowedHosts(): string[] {
+  const raw = process.env.AGENT_ALLOWED_HOSTS ?? "127.0.0.1,localhost";
+  return raw.split(",").map((item) => item.trim()).filter(Boolean);
 }

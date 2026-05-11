@@ -20,7 +20,7 @@ export class CommandRouter {
     const parsePromise = sendPrompt(
       [
         "Você converte comandos de terminal em JSON estrito.",
-        "Campos permitidos: action (open|list|search|save), path, query, content.",
+        "Campos permitidos: action (open|list|search|save|mcp_list|mcp_read|a2a_send|ap2_pay), path, query, content, uri, server, targetAgent, amount, currency, recipient.",
         "Retorne apenas JSON válido, sem markdown.",
         `Comando: ${input}`,
       ].join("\n"),
